@@ -1,0 +1,238 @@
+1. Component Composition and Design Patterns
+
+React mein component design patterns ka use karke aap apne code ko modular aur reusable bana sakte ho. Kuch commonly used design patterns hain:
+
+a. Container/Presentational Pattern:
+
+Container Components wo components hote hain jo logic aur state ko handle karte hain. Yeh components directly data ko fetch karte hain aur child components ko props ke roop mein data pass karte hain.
+
+Presentational Components wo components hote hain jo sirf UI ko render karte hain. Inhe props ke through data milta hai aur yeh state ko manage nahi karte.
+
+Use Case: Jab aap chahte hain ki UI aur logic ko separate rakha jaye for better maintainability.
+
+Example:
+
+// Container Component
+const ProductList = () => {
+  const [products, setProducts] = useState([]);
+  useEffect(() => {
+    fetchProducts().then(setProducts);
+  }, []);
+
+  return <ProductTable products={products} />;
+};
+
+// Presentational Component
+const ProductTable = ({ products }) => {
+  return (
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        {products.map(product => (
+          <tr key={product.id}>
+            <td>{product.name}</td>
+            <td>{product.price}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+};
+
+b. Higher-Order Component (HOC) Pattern:
+
+Higher-Order Components ek function hote hain jo ek component ko input ke roop mein lete hain aur ek new enhanced component return karte hain.
+
+Use Case: Jab aapko ek reusable logic ko multiple components mein share karna ho, jaise authentication, permissions check, etc.
+
+Example:
+
+const withAuth = (WrappedComponent) => {
+  return (props) => {
+    if (!isAuthenticated) {
+      return <Redirect to="/login" />;
+    }
+    return <WrappedComponent {...props} />;
+  };
+};
+
+const ProtectedPage = () => <div>Protected Content</div>;
+export default withAuth(ProtectedPage);
+
+c. Render Props Pattern:
+
+Render Props ek technique hai jisme aap ek function ko pass karte hain jo component ko render karta hai. Yeh pattern aapko flexibility deta hai ki aap apne component ko dynamic tarike se render kar sakein.
+
+Use Case: Jab aapko apne component ko reusable aur dynamic banana ho.
+
+Example:
+
+class MouseTracker extends React.Component {
+  state = { x: 0, y: 0 };
+
+  handleMouseMove = (event) => {
+    this.setState({ x: event.clientX, y: event.clientY });
+  };
+
+  render() {
+    return (
+      <div onMouseMove={this.handleMouseMove}>
+        {this.props.render(this.state)}
+      </div>
+    );
+  }
+}
+
+const App = () => (
+  <MouseTracker render={({ x, y }) => <h1>Mouse is at ({x}, {y})</h1>} />
+);
+
+2. Code Splitting and Lazy Loading in React
+
+React applications ko optimize karna zaroori hai, aur ek effective way code splitting aur lazy loading hai. Code splitting se aap apne app ko chhote parts mein divide kar sakte hain aur sirf zaroorat padne par un parts ko load kar sakte hain. Isse performance improve hoti hai.
+
+a. Dynamic Import with React.lazy()
+
+React.lazy() ka use karke aap components ko dynamically load kar sakte hain jab unki zaroorat ho. Yeh sirf tab load hote hain jab user unko access kare.
+
+Example:
+
+const LazyComponent = React.lazy(() => import('./LazyComponent'));
+
+const App = () => (
+  <Suspense fallback={<div>Loading...</div>}>
+    <LazyComponent />
+  </Suspense>
+);
+
+b. React Router with Code Splitting
+
+React Router ke saath aap individual routes ke liye code splitting kar sakte hain. Jab user ek specific route visit kare, tab related component dynamically load hota hai.
+
+Example:
+
+const Home = React.lazy(() => import('./Home'));
+const About = React.lazy(() => import('./About'));
+
+const App = () => (
+  <Suspense fallback={<div>Loading...</div>}>
+    <Switch>
+      <Route path="/home" component={Home} />
+      <Route path="/about" component={About} />
+    </Switch>
+  </Suspense>
+);
+
+3. Context API for Global State Management
+
+Context API ka use large applications mein data ko share karne ke liye hota hai, bina props drilling ke. Isse aap easily globally shared state ko manage kar sakte ho.
+
+Context Provider: Ye component apne children ko data provide karta hai.
+
+Context Consumer: Ye component Context data ko consume karta hai.
+
+Example:
+const MyContext = React.createContext();
+
+const App = () => {
+  const [theme, setTheme] = useState('light');
+
+  return (
+    <MyContext.Provider value={{ theme, setTheme }}>
+      <ChildComponent />
+    </MyContext.Provider>
+  );
+};
+
+const ChildComponent = () => {
+  const { theme, setTheme } = useContext(MyContext);
+
+  return (
+    <div>
+      <p>Current theme: {theme}</p>
+      <button onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}>
+        Toggle Theme
+      </button>
+    </div>
+  );
+};
+
+4. TypeScript with React
+
+TypeScript ka use React ke saath aapke development ko strongly typed aur error-free banata hai. TypeScript use karte waqt aapko code ka type sahi se define karna hota hai, jo ki aapke code ko more predictable aur maintainable banaata hai.
+
+Basic TypeScript with React:
+interface User {
+  name: string;
+  age: number;
+}
+
+const Greeting: React.FC<User> = ({ name, age }) => {
+  return <h1>Hello, {name}. You are {age} years old.</h1>;
+};
+
+5. State Management with Redux and MobX
+
+React mein state management ko handle karne ke liye multiple libraries available hain. Redux aur MobX dono popular solutions hain, jo large applications ke liye use kiye jaate hain.
+
+Redux:
+
+Redux ek predictable state container hai jo global state ko manage karta hai. Ismein state ek central store mein store hota hai aur components ko state update karne ke liye actions aur reducers ka use karte hain.
+
+MobX:
+
+MobX ek reactive state management library hai, jo state ko automatically manage karti hai aur aapko minimum boilerplate code likhna padta hai.
+
+6. Server-Side Rendering (SSR) with Next.js
+
+Next.js React ka ek framework hai jo server-side rendering (SSR) ko handle karta hai. SSR mein React components ko server pe render kiya jaata hai aur phir client ko HTML return kiya jaata hai.
+
+Use Case: Jab aapko SEO aur fast initial page load chahiye ho.
+
+Next.js Example:
+import { useEffect, useState } from 'react';
+
+const Home = () => {
+  const [data, setData] = useState([]);
+
+  useEffect(() => {
+    fetchData().then(setData);
+  }, []);
+
+  return (
+    <div>
+      <h1>SSR with Next.js</h1>
+      <p>{data}</p>
+    </div>
+  );
+};
+
+export default Home;
+
+7. Testing React Applications
+
+Testing React applications is essential for ensuring the app's correctness and stability. Popular tools for testing in React include:
+
+Jest: Testing framework
+
+React Testing Library: For testing React components
+
+Cypress: For end-to-end testing
+
+Testing with Jest:
+import { render, screen } from '@testing-library/react';
+import MyComponent from './MyComponent';
+
+test('renders hello text', () => {
+  render(<MyComponent />);
+  expect(screen.getByText(/Hello/i)).toBeInTheDocument();
+});
+
+8. Advanced Routing with React Router
+
+React Router ko advanced tarike se use karke aap complex route management, lazy loading, and authentication handling kar sakte hain.

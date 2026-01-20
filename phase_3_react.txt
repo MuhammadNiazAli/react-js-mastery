@@ -1,0 +1,140 @@
+1. React Performance Optimization:
+
+React applications ko optimize karna ek zaroori skill hai, khaas kar jab aap bade aur complex applications bana rahe ho. Yahan kuch common techniques hain jo performance improve karne mein madad karte hain:
+
+Lazy Loading:
+
+Components ko dynamically load karne se initial load time kam hota hai.
+
+React.lazy() aur Suspense ka use karke aap components ko tab load karte hain jab unki zarurat ho.
+
+Example:
+
+const LazyComponent = React.lazy(() => import('./LazyComponent'));
+
+const App = () => (
+  <Suspense fallback={<div>Loading...</div>}>
+    <LazyComponent />
+  </Suspense>
+);
+
+
+Code Splitting:
+
+Large applications ko chhote chunks mein split karke load time ko reduce kiya ja sakta hai.
+
+Webpack aur React Router ke saath code splitting implement karna asaan hai.
+
+Memoization with React.memo and useMemo:
+
+React.memo functional components ke unnecessary re-renders ko prevent karta hai.
+
+useMemo expensive calculations ko memoize karta hai.
+
+Avoiding Inline Functions and Objects:
+
+Inline functions aur objects ko prop ke roop mein pass karna unnecessary re-renders ka reason ban sakta hai, isliye unhe useCallback ya useMemo se memoize karna zaroori hai.
+
+2. Higher-Order Components (HOC):
+
+Purpose: HOC ek pattern hai jisme aap ek component ko modify karte ho bina usse directly change kiye. Yeh ek function hota hai jo ek component ko input ke roop mein leta hai aur ek naya component return karta hai.
+
+Use Case: Jab aapko reusable logic ko components ke beech share karna ho, jaise authentication check, logging, etc.
+
+Example:
+
+const withAuth = (WrappedComponent) => {
+  return (props) => {
+    if (!userIsAuthenticated) {
+      return <Redirect to="/login" />;
+    }
+    return <WrappedComponent {...props} />;
+  };
+};
+
+const ProtectedPage = () => <div>Protected Content</div>;
+export default withAuth(ProtectedPage);
+
+3. React Server-Side Rendering (SSR):
+
+Purpose: SSR ka use web applications ko SEO-friendly banane ke liye hota hai. React apps ko server-side render karke initial HTML ko server se directly deliver kiya jata hai, taake search engines ko correctly index kiya ja sake.
+
+Use Case: Jab aapko SEO improve karna ho aur website ko search engines ke liye optimize karna ho.
+
+Frameworks: Next.js aur Gatsby.js jese frameworks ko React apps mein SSR implement karne ke liye use kiya jata hai.
+
+4. Static Site Generation (SSG) with React:
+
+Purpose: Static sites generate karne ke liye aap SSG ka use karte ho. Yaha, poora page ek static HTML page ke roop mein generate hota hai jo server pe serve hota hai. Isse page load times bohot fast ho jate hain.
+
+Use Case: Agar aapko fast-loading, SEO-friendly static websites banani ho.
+
+Example: Next.js ka use karke aap SSG easily implement kar sakte ho.
+
+5. Progressive Web Apps (PWA):
+
+Purpose: PWA web apps ko mobile apps jaise behavior dene ke liye React ka use karke aap offline functionality, push notifications, aur home screen installation jaise features implement kar sakte ho.
+
+Use Case: Jab aapko apne web app ko ek native app jaise experience dena ho, jaise offline support aur fast loading.
+
+6. TypeScript with React:
+
+Purpose: TypeScript ek superset hai JavaScript ka jo static typing provide karta hai. React ke saath TypeScript ka use karne se aapko better development experience milta hai, jisme type checking, better refactoring, aur IntelliSense support hota hai.
+
+Use Case: Jab aapko large-scale React applications banani ho aur aapko maintainability aur error-free code chahiye ho.
+
+Example:
+
+interface Props {
+  name: string;
+}
+
+const Greeting: React.FC<Props> = ({ name }) => {
+  return <h1>Hello, {name}!</h1>;
+};
+
+7. React DevTools:
+
+Purpose: React DevTools ek browser extension hai jo aapko React components ko inspect aur debug karne mein madad karta hai. Isse aap apne components ki state, props aur re-renders ko easily track kar sakte hain.
+
+Use Case: Jab aapko apne React components ko debug karna ho aur performance issues ko identify karna ho.
+
+8. React Testing:
+
+Testing React applications ka ek important part hai. Isme aap unit tests, integration tests, aur end-to-end tests likhte hain.
+
+Testing Libraries:
+
+Jest: Yeh testing framework hai jo React applications mein tests likhne ke liye use hota hai.
+
+React Testing Library: Yeh React components ko test karne ka best approach hai, jo actual user behavior ko mimic karta hai.
+
+Use Case: Jab aapko apne components aur functionality ki correctness ensure karni ho.
+
+Example:
+
+import { render, screen } from '@testing-library/react';
+import Greeting from './Greeting';
+
+test('displays the correct greeting', () => {
+  render(<Greeting name="Sara" />);
+  expect(screen.getByText('Hello, Sara!')).toBeInTheDocument();
+});
+
+9. React Fiber Architecture:
+
+Purpose: React Fiber ek new rendering engine hai jo React 16 mein introduce kiya gaya tha. Isse React ka render cycle aur zyada efficient ho gaya hai, jo complex UI updates ko fast banaata hai.
+
+Use Case: Jab aapko React applications ki rendering ko optimize karna ho.
+
+10. React Suspense and Concurrent Mode:
+
+Purpose: React Suspense ko components ko lazily load karne ke liye use kiya jata hai. Concurrent Mode React ka ek feature hai jo multiple tasks ko parallel mein execute karta hai aur UI ko smooth banata hai.
+
+Use Case: Jab aapko high-performance aur non-blocking UI updates chahiye ho.
+
+Example:
+
+<Suspense fallback={<div>Loading...</div>}>
+  <LazyComponent />
+</Suspense>

@@ -1,0 +1,235 @@
+React Hooks React 16.8 mein introduce kiye gaye the aur yeh React ke functional components ko powerful banane mein madad karte hain. Hooks ki madad se hum state, lifecycle methods, aur side effects ko handle kar sakte hain bina class components ka use kiye. React mein kuch important hooks hain, jo React development ko zyada efficient aur easy banate hain.
+
+1. useState Hook
+
+Purpose: Is hook ka use component ke state ko manage karne ke liye hota hai. useState aapko functional components mein state variables ko create aur update karne ka tareeqa deta hai.
+
+Syntax:
+
+const [state, setState] = useState(initialValue);
+
+
+state: Current state ka value.
+
+setState: Function jo state ko update karta hai.
+
+initialValue: Initial value jo state ko first time set karne ke liye use hoti hai.
+
+Use Case: Jab aapko component ke andar data ko track karna ho (jaise input field ka value ya button click count), tab useState ka use hota hai.
+
+Example:
+
+const Counter = () => {
+  const [count, setCount] = useState(0);
+
+  return (
+    <div>
+      <p>Count: {count}</p>
+      <button onClick={() => setCount(count + 1)}>Increment</button>
+    </div>
+  );
+};
+
+2. useEffect Hook
+
+Purpose: useEffect hook side effects ko handle karta hai jaise API calls, subscriptions, timers, etc. Ye hook lifecycle methods (jaise componentDidMount, componentDidUpdate, componentWillUnmount) ka replacement hai, jo class components mein hoti thi.
+
+Syntax:
+
+useEffect(() => {
+  // side effect logic
+  return () => {
+    // cleanup logic (optional)
+  };
+}, [dependencies]);
+
+
+Pehla argument: Ek function jo side effect ko perform karta hai.
+
+Dusra argument: Dependency array, jo decide karta hai ke effect kab run hoga.
+
+Use Case: Jab aapko component ke mount hone par ya kisi specific prop/state change par kuch execute karna ho, tab useEffect ka use hota hai.
+
+Example:
+
+useEffect(() => {
+  fetchData();
+}, []);
+
+
+Yahan fetchData() function component ke mount hone par ek baar run hoga, kyunki dependency array empty hai.
+
+3. useContext Hook
+
+Purpose: useContext hook React Context API ke saath use hota hai. Iska use global state ko manage karne ke liye kiya jata hai, bina props drilling ke. Isse aap apne components ke beech state ko easily share kar sakte ho.
+
+Syntax:
+
+const contextValue = useContext(MyContext);
+
+
+MyContext: React Context jo aapne create kiya hai.
+
+contextValue: Wo value jo context se extract ki gayi hai.
+
+Use Case: Jab aapko kisi shared state ko multiple components mein pass karna ho, bina har component mein props ke.
+
+Example:
+
+const MyContext = React.createContext();
+
+const Parent = () => {
+  const [theme, setTheme] = useState('light');
+  
+  return (
+    <MyContext.Provider value={{ theme, setTheme }}>
+      <Child />
+    </MyContext.Provider>
+  );
+};
+
+const Child = () => {
+  const { theme, setTheme } = useContext(MyContext);
+
+  return (
+    <div>
+      <p>Current theme: {theme}</p>
+      <button onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}>Toggle Theme</button>
+    </div>
+  );
+};
+
+4. useReducer Hook
+
+Purpose: useReducer hook complex state logic ko handle karne ke liye use hota hai. Yeh ek tarah ka alternative hai useState ka jab state mein multiple sub-values ho ya complex logic involved ho.
+
+Syntax:
+
+const [state, dispatch] = useReducer(reducer, initialState);
+
+
+state: Current state.
+
+dispatch: Function jo action ko trigger karta hai.
+
+reducer: Function jo state ko update karta hai based on action.
+
+initialState: Initial value of state.
+
+Use Case: Jab state mein complex updates hon, jaise multiple properties ko ek sath manage karna, tab useReducer ka use hota hai.
+
+Example:
+
+const initialState = { count: 0 };
+
+function reducer(state, action) {
+  switch (action.type) {
+    case 'increment':
+      return { count: state.count + 1 };
+    case 'decrement':
+      return { count: state.count - 1 };
+    default:
+      return state;
+  }
+}
+
+const Counter = () => {
+  const [state, dispatch] = useReducer(reducer, initialState);
+
+  return (
+    <div>
+      <p>Count: {state.count}</p>
+      <button onClick={() => dispatch({ type: 'increment' })}>Increment</button>
+      <button onClick={() => dispatch({ type: 'decrement' })}>Decrement</button>
+    </div>
+  );
+};
+
+5. useRef Hook
+
+Purpose: useRef hook ko aap DOM elements ko directly access karne ke liye use karte hain. Yeh ek persistent reference return karta hai jo re-render ke baad bhi maintain rehta hai.
+
+Syntax:
+
+const myRef = useRef(initialValue);
+
+
+Use Case: Jab aapko DOM element ko directly access karna ho (jaise form input ya focus set karna), tab useRef ka use hota hai.
+
+Example:
+
+const InputFocus = () => {
+  const inputRef = useRef();
+
+  const focusInput = () => {
+    inputRef.current.focus();
+  };
+
+  return (
+    <div>
+      <input ref={inputRef} />
+      <button onClick={focusInput}>Focus Input</button>
+    </div>
+  );
+};
+
+6. useMemo Hook
+
+Purpose: useMemo hook performance optimization ke liye use hota hai. Yeh expensive calculations ko memoize karta hai, taake wo unnecessary re-calculations se bach sake jab dependencies change na ho.
+
+Syntax:
+
+const memoizedValue = useMemo(() => expensiveCalculation(), [dependencies]);
+
+
+Use Case: Jab aapke component mein heavy calculations ho aur aap chahte ho ki wo calculations sirf tab ho jab necessary ho.
+
+Example:
+
+const expensiveCalculation = () => {
+  console.log('Calculating...');
+  return 10 * 20;
+};
+
+const Component = () => {
+  const result = useMemo(expensiveCalculation, []);
+  return <p>Result: {result}</p>;
+};
+
+7. useCallback Hook
+
+Purpose: useCallback hook function ko memoize karta hai, taake wo unnecessary re-creations se bach sake jab dependencies change na ho.
+
+Syntax:
+
+const memoizedCallback = useCallback(() => { /* function body */ }, [dependencies]);
+
+
+Use Case: Jab aap function ko child components ko pass kar rahe hote ho aur aap nahi chahte ki har re-render par function dubara create ho.
+
+Example:
+
+const handleClick = useCallback(() => {
+  alert('Button clicked');
+}, []);
+
+return <button onClick={handleClick}>Click me</button>;
+
+8. useLayoutEffect Hook
+
+Purpose: useLayoutEffect hook useEffect ke jaisa hi hota hai, lekin yeh DOM updates ke baad synchronously fire hota hai. Yeh ek zyada specific case mein useful hota hai jab aapko DOM ko update karna ho aur usse pehle component ko re-render karna ho.
+
+Syntax:
+
+useLayoutEffect(() => {
+  // DOM updates logic
+}, [dependencies]);
+
+
+Use Case: Jab aapko DOM updates ko synchronously handle karna ho aur usse pehle koi action lena ho.
+
+Example:
+
+useLayoutEffect(() => {
+  console.log('DOM updated');
+}, []);
