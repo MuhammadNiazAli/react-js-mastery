@@ -1,86 +1,97 @@
+<div align="center">
+
+<a href="https://react.dev/" target="_blank" rel="noreferrer">
+  <img src="./language/react.png" alt="React" width="120" />
+</a>
+<img src="./language/wait.png" alt="Wait Badge" width="120" />
+
 # React.js - Theoretical and Practical Understanding
+
+Official React Website:  
+<a href="https://react.dev/" target="_blank" rel="noreferrer">react.dev</a>
+
+</div>
 
 ## Introduction
 
 Welcome to the **React.js** repository! This project is dedicated to providing both **theoretical and practical insights** into **React** and how it can be used to build dynamic, high-performance web applications.
 
-**React.js** is a popular **JavaScript library** developed by **Meta** (formerly Facebook) for building user interfaces, primarily for single-page applications (SPAs). It allows developers to create **reusable components** that can update the UI dynamically when the state changes.
+**React.js** is a popular **JavaScript library** developed by **Meta** (formerly Facebook) for building user interfaces, primarily for single-page applications (SPAs). It allows developers to create **reusable components** that update the UI when state changes.
 
 ## Key Features of React
 
 - **Declarative UI**: React makes it easier to design interactive UIs with simple components.
 - **Component-Based Architecture**: Build UIs using reusable components that can be independently managed and updated.
-- **Virtual DOM**: Optimizes performance by updating only the parts of the DOM that need to be changed.
-- **Unidirectional Data Flow**: Data flows in a single direction, making it easier to track changes and manage state.
+- **Virtual DOM**: Optimizes performance by updating only the parts of the DOM that need changes.
+- **Unidirectional Data Flow**: Data flows in a single direction, making state changes easier to track.
 
 ## Key Topics Covered
 
 This repository provides an in-depth explanation of the following core React concepts:
 
 ### 1. **React Basics**
-   - What is React?
-   - React's role in modern web development
-   - Difference between a library and a framework
-   - The fundamental principles of React development
+- What is React?
+- React's role in modern web development
+- Difference between a library and a framework
+- The fundamental principles of React development
 
 ### 2. **Core React Concepts**
-   - **Components**: Understanding functional vs class components
-   - **JSX**: Writing HTML-like syntax within JavaScript
-   - **Virtual DOM**: The concept and performance benefits
-   - **State & Props**: Managing data flow in React components
-   - **Event Handling**: Handling user interactions (clicks, form submissions, etc.)
+- **Components**: Functional vs class components
+- **JSX**: Writing HTML-like syntax within JavaScript
+- **Virtual DOM**: Concept and performance benefits
+- **State & Props**: Managing data flow in components
+- **Event Handling**: Handling user interactions (clicks, forms, etc.)
 
 ### 3. **React Hooks**
-   - **useState**: Managing state in functional components
-   - **useEffect**: Managing side effects in React components
-   - **useContext**: Using the Context API for shared state
-   - **useRef**: Accessing and referencing DOM elements
-   - **useMemo** & **useCallback**: Optimizing performance by memoizing values and functions
+- **useState**: Managing state in functional components
+- **useEffect**: Managing side effects
+- **useContext**: Shared global state
+- **useRef**: DOM references
+- **useMemo** & **useCallback**: Performance optimizations
 
 ### 4. **React Router**
-   - How to handle navigation in React applications without reloading the page.
-   - Implementing dynamic routing with **React Router**.
+- Navigation without page reload
+- Dynamic routing with **React Router**
 
 ### 5. **State Management**
-   - Introduction to **Redux** for centralized state management.
-   - Using the **Context API** for managing global state.
-   - Exploring advanced state management solutions like **Recoil** and **MobX**.
+- **Redux** for centralized state
+- **Context API** for global state
+- **Recoil** and **MobX** overview
 
 ### 6. **React Performance Optimization**
-   - **Code Splitting** and **Lazy Loading** with `React.lazy()` and `Suspense`.
-   - Techniques to optimize re-renders using **React.memo** and **useMemo**.
+- **Code Splitting** and **Lazy Loading** using `React.lazy()` and `Suspense`
+- Optimize re-renders using **React.memo**, **useMemo**
 
 ### 7. **Testing React Applications**
-   - Writing unit tests with **Jest**.
-   - Integration testing with **React Testing Library**.
-   - End-to-end testing with **Cypress**.
+- Unit testing with **Jest**
+- Integration testing with **React Testing Library**
+- End-to-end testing with **Cypress**
 
 ### 8. **React with TypeScript**
-   - Benefits of using **TypeScript** for type safety and better error handling.
-   - Setting up TypeScript in React projects and creating typed components.
+- Benefits of TypeScript in React
+- Typed components and props
+- Setup patterns
 
 ### 9. **Error Boundaries & Debugging**
-   - Implementing **Error Boundaries** to gracefully handle errors in React apps.
-   - Debugging techniques using **React Developer Tools**.
+- Error Boundaries for safe UI fallbacks
+- Debugging with **React Developer Tools**
 
 ### 10. **Best Practices**
-   - Structuring React apps efficiently for scalability and maintainability.
-   - Performance optimization strategies for large React applications.
-   - Keeping code clean and modular with reusable components.
+- App structure for scalability
+- Clean component patterns
+- Performance strategies for large apps
 
 ## Getting Started
 
-To get started with React, follow the steps below:
-
 ### Prerequisites
 
-- Make sure **Node.js** is installed on your machine. You can download it from [here](https://nodejs.org/).
-- **npm** (Node Package Manager) is installed automatically with Node.js.
+- Install **Node.js** from: https://nodejs.org/
+- **npm** comes with Node.js
 
 ### Install Dependencies
 
-1. Clone this repository:
+1. Clone the repository:
 
-   ```bash
-   git clone https://github.com/yourusername/react-theoretical-guide.git
-   cd react-theoretical-guide
+```bash
+git clone https://github.com/yourusername/react-theoretical-guide.git
+cd react-theoretical-guide
