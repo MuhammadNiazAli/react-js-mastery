@@ -1,6 +1,6 @@
 React: Library or Framework?
 
-React ko aksar ek framework samjha jata hai, lekin technically, yeh ek JavaScript library hai jo user interfaces (UI) banane ke liye use hoti hai. React ko Facebook (ab Meta) ne develop kiya tha, aur iska primary focus UI components ko manage karna aur efficiently render karna hai. Yeh single-page applications (SPAs) ke liye ideal hai, jisme page ka content bina refresh ke update hota hai.
+React ko aksar ek framework samjha jata hai, lekin technically, yeh ek JavaScript library hai jo user interfaces (UI) banane ke liye use hoti hai. React ko Facebook (Meta) ne develop kiya tha, aur iska primary focus UI components ko manage karna aur efficiently render karna hai. Yeh single-page applications (SPAs) ke liye ideal hai, jisme page ka content bina refresh ke update hota hai.
 
 Library vs Framework:
 
